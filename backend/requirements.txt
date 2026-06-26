@@ -8,10 +8,17 @@ python-dotenv
 pydantic
 pydantic-settings
 email-validator
+python-multipart
 
 python-jose[cryptography]
 pwdlib[argon2]
 
 openai
 pytest
+httpx
+
+alembic
+
+pytest
+pytest-cov
 httpx
