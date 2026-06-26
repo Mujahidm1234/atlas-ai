@@ -3,9 +3,10 @@ from fastapi import FastAPI
 from app.database.base import Base
 from app.database.session import engine
 from app.api.routers.auth import router as auth_router
+from app.api.routers import auth, users
+from app.api.routers.workflows import router as workflows_router
 
-# Create all database tables
-Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="Atlas AI",
@@ -13,7 +14,9 @@ app = FastAPI(
     version="0.1.0",
 )
 
-app.include_router(auth_router)
+app.include_router(auth.router)
+app.include_router(users.router)
+app.include_router(workflows_router)
 
 @app.get("/")
 async def root():
